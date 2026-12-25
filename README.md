@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cabecera.svg?v=5" width="100%" alt="Dennys Vela, desarrollador full-stack. Creo sistemas y webs completas, del diseño a la base de datos y el servidor. Quito, Ecuador. 1 año de experiencia." />
+  <img src="assets/cabecera.svg?v=7" width="100%" alt="Dennys Vela, desarrollador full-stack. Creo sistemas y webs completas, del diseño a la base de datos y el servidor. Quito, Ecuador. 1 año de experiencia." />
 </p>
 
 <p align="center">
@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/SrLycan/CleanTokAPIV1"><img src="assets/cleantok.svg?v=8" width="100%" alt="CleanTok, 1.er lugar en el Reto 1 del Hackathon Expo Clean Ecuador 2026, en equipo: trazabilidad y abastecimiento de insumos de limpieza con escaneo QR, inventario con alertas, compras a proveedores y rutas optimizadas. Kotlin, Spring Boot, Jetpack Compose, React, Docker." /></a>
+</p>
+
+<p align="center">
   <a href="https://ssswapcolisiones.com/"><img src="assets/ssswap-colisiones.svg?v=5" width="49%" alt="SSSWAP Colisiones, mi proyecto de titulación: citas, órdenes, tienda y chatbot con IA para un taller. React, Express, PostgreSQL. Ver sitio web." /></a>
   <a href="https://github.com/SrLycan/TattoolShop"><img src="assets/tattoolshop.svg?v=5" width="49%" alt="TattoolShop: e-commerce para un estudio de tatuajes con 3 sucursales, pagos con PayPhone y panel de administración. React, Express, Supabase. Ver repositorio." /></a>
   <a href="https://indicadores.gobiernoelectronico.gob.ec/dashboard/"><img src="assets/datos-abiertos.svg?v=5" width="49%" alt="Portal de Datos Abiertos: dashboard de indicadores de mi pasantía en MINTEL. React y API de CKAN. Ver dashboard." /></a>
@@ -22,7 +26,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SrLycan/MecanicaAutomotriz-Titulacion">Código de SSSWAP Colisiones</a>
+  Código: <a href="https://github.com/SrLycan/CleanTokAPIV1">CleanTok API</a> ·
+  <a href="https://github.com/SrLycan/CleanTokAndroid">CleanTok Android</a> ·
+  <a href="https://github.com/SrLycan/MecanicaAutomotriz-Titulacion">SSSWAP Colisiones</a>
 </p>
 
 <h2>Sobre mí</h2>

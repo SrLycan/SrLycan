@@ -75,20 +75,22 @@ def flecha(d, x, y, color):
 
 # ---------- Cabecera ----------
 def cabecera():
-    W, H = 900, 400
+    W, H = 900, 430
     d = nuevo(W, H, "Dennys Vela, desarrollador full-stack", 28, luz=(.85, .1))
-    g(d, .05); d.t(48, 92, "Desarrollador full-stack", "Outfit", 500, 20, TEXTO); d.raw('</g>')
+    g(d, .05); foto(d, "dennys.jpg", 48, 40, 92, 92, 46, "yo")
+    d.raw('<circle cx="94" cy="86" r="46" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>')
+    d.t(158, 81, "Desarrollador full-stack", "Outfit", 500, 20, BLANCO)
+    d.t(158, 107, "Quito, Ecuador · 1 año de experiencia", "Outfit", 400, 16, TEXTO); d.raw('</g>')
     g(d, .12)
-    d.t(45, 166, "Dennys", "Sora", 700, 72, BLANCO, ls=-.04)
-    d.t(45, 240, "Vela", "Sora", 700, 72, BLANCO, ls=-.04)
-    d.raw(f'<rect x="{45+width("Vela","Sora",700,72,-.04)+6:.0f}" y="228" width="12" height="12" rx="3" fill="{ROJO}"/></g>')
+    d.t(45, 218, "Dennys", "Sora", 700, 72, BLANCO, ls=-.04)
+    d.t(45, 292, "Vela", "Sora", 700, 72, BLANCO, ls=-.04)
+    d.raw(f'<rect x="{45+width("Vela","Sora",700,72,-.04)+6:.0f}" y="280" width="12" height="12" rx="3" fill="{ROJO}"/></g>')
     g(d, .2)
     for i, l in enumerate(["Creo sistemas y webs completas,", "del diseño a la base de datos y el servidor."]):
-        d.t(48, 288 + i * 27, l, "Outfit", 400, 19, TEXTO)
-    d.t(48, 352, "Quito, Ecuador · 1 año de experiencia", "Outfit", 500, 16, SUAVE)
+        d.t(48, 344 + i * 27, l, "Outfit", 400, 19, TEXTO)
     d.raw('</g>')
     # ventana de código
-    x, y, w, h = 452, 48, 400, 304
+    x, y, w, h = 452, 63, 400, 304
     g(d, .25)
     d.raw(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{PANEL}" {LINEA} filter="url(#som)"/>'
           f'<path d="M{x} {y+40}h{w}" stroke="#fff" stroke-opacity=".08"/>')
@@ -225,6 +227,37 @@ def dibujo_capas(d):
             d.raw(f'<path d="M220 {y+47}v10" stroke="#8d97a4" stroke-width="2"/>')
 
 
+# ---------- CleanTok (ancho completo) ----------
+def cleantok():
+    W, H = 900, 384
+    d = nuevo(W, H, "CleanTok, 1.er lugar en el Reto 1 del Hackathon Expo Clean Ecuador 2026", 28, luz=(.9, 0))
+    g(d, .05)
+    d.t(40, 76, "CleanTok", "Sora", 700, 34, BLANCO, ls=-.03)
+    d.t(41, 106, "Trazabilidad y abastecimiento de insumos de limpieza", "Outfit", 400, 18, TEXTO)
+    d.raw(f'<rect x="{W-40-290}" y="44" width="290" height="66" rx="16" fill="url(#vid)" stroke="#e3b341" stroke-opacity=".55"/>')
+    d.t(W - 40 - 272, 72, "1.er lugar, Reto 1", "Sora", 600, 18, "#f0c95c", ls=-.02)
+    d.t(W - 40 - 272, 95, "Hackathon Expo Clean Ecuador 2026", "Outfit", 400, 15.5, TEXTO)
+    d.raw('</g>')
+    pasos = [("Escaneo QR", "Consumo por piso desde la app"), ("Inventario", "Stock y alertas antes de que falte"),
+             ("Compra", "Proveedores cotizan y se compara"), ("Ruta", "Entrega optimizada con GPS")]
+    cw = (W - 80 - 36) / 4
+    for i, (t, s) in enumerate(pasos):
+        x = 40 + i * (cw + 12)
+        g(d, .15 + i * .07)
+        panel(d, x, 138, cw, 128)
+        d.raw(f'<circle cx="{x+31}" cy="168" r="14" fill="#fff" fill-opacity=".08" {LINEA}/>')
+        d.t(x + 31, 173, str(i + 1), "Sora", 600, 14, BLANCO, anchor="middle")
+        d.t(x + 54, 174, t, "Sora", 600, 17, BLANCO, ls=-.02)
+        for j, l in enumerate(wrap(s, "Outfit", 400, 15.5, cw - 32)):
+            d.t(x + 18, 212 + j * 21, l, "Outfit", 400, 15.5, TEXTO)
+        d.raw('</g>')
+    g(d, .45)
+    fila_chips(d, 40, 278, W - 80, [("Kotlin", "kotlin"), ("Spring Boot", "springboot"), ("Jetpack Compose", None), ("React", "react"), ("Docker", "docker")])
+    d.t(41, 350, "En equipo · premio de USD 3.000 y acceso a un programa de aceleración", "Outfit", 500, 16, BLANCO)
+    d.raw('</g>')
+    d.save("cleantok.svg")
+
+
 # ---------- Trayectoria ----------
 def trayectoria():
     W = 900
@@ -303,6 +336,7 @@ if __name__ == "__main__":
     boton("Escríbeme", "boton-correo.svg", claro=True)
     boton("Ver repositorios", "boton-repos.svg", "github")
     cufamec()
+    cleantok()
     tarjeta("SSSWAP Colisiones", "Mi proyecto de titulación: citas, órdenes, tienda y chatbot con IA (Gemini) para un taller, con 4 roles, pruebas y CI.",
             [("React", "react"), ("Express", "express"), ("PostgreSQL", "postgresql")], "Ver sitio web", "ssswap-colisiones.svg", "ssswap.jpg")
     tarjeta("TattoolShop", "E-commerce para un estudio de tatuajes con 3 sucursales: carrito, pagos con PayPhone y panel de administración.",
