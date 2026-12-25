@@ -1,0 +1,35 @@
+name: Estadísticas del perfil
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # todos los días, 05:17 en Ecuador
+  workflow_dispatch:         # botón "Run workflow"
+  push:
+    branches: [main]
+    paths: ["herramienta/estadisticas.py", ".github/workflows/estadisticas.yml"]
+
+permissions:
+  contents: write
+
+concurrency: estadisticas
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Dibujar estadísticas
+        run: python3 herramienta/estadisticas.py
+        env:
+          USUARIO: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PERFIL_TOKEN: ${{ secrets.PERFIL_TOKEN }}
+      - name: Guardar si cambiaron
+        run: |
+          git add assets/actividad.svg assets/lenguajes.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar estadísticas"
+          git pull --rebase
+          git push
